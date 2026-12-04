@@ -1,7 +1,7 @@
 ; Monkey Island 1 Special Edition - Hebrew translation installer
 ; Installs the Hebrew version resource folders (art, fonts), the two modified
 ; data files (localization\uiText.info, audio\speech.info) and the Hebrew loader
-; dll (avrt.dll) into a vanilla GOG Monkey Island 1 Special Edition install.
+; dll (avrt.dll on Windows < 11, version.dll on Windows 11) into a vanilla GOG
 ; A matching uninstaller restores the original english uiText.info / speech.info.
 ;
 ; Hebrew game (source of the translated content):  C:\GOG Games\Monkey Island 1 SE_Heb
@@ -12,6 +12,7 @@
 
 !define SRC_HEB "C:\GOG Games\Monkey Island 1 SE_Heb"
 !define DLL_PATH "c:\WS\LucasArtsSpecialEditionsTranslation\HebrewMI1Hook\bin\Win32\Release"
+!define DLL_PATH_WIN11 "c:\WS\LucasArtsSpecialEditionsTranslation\HebrewMI1HookWin11\bin\Win32\Release"
 !define SRC_EN  "C:\GOG Games\Monkey Island 1 SE"
 
 Name "Monkey Island 1 SE - Hebrew Translation"
@@ -26,7 +27,7 @@ Unicode true
 
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Monkey Island 1 SE Hebrew Translation"
-!define MUI_WELCOMEPAGE_TEXT "This installer installs the Hebrew translation for a vanilla GOG Monkey Island 1 Special Edition installation.$\r$\n$\r$\nIt copies the Hebrew resource folders (fonts, art), the translated uiText.info and speech.info, and the Hebrew loader dll (avrt.dll) into your game folder. An uninstaller is also written so you can restore the original English files later."
+!define MUI_WELCOMEPAGE_TEXT "This installer installs the Hebrew translation for a vanilla GOG Monkey Island 1 Special Edition installation.$\r$\n$\r$\nIt copies the Hebrew resource folders (fonts, art), the translated uiText.info and speech.info, and the Hebrew loader dll (avrt.dll, or version.dll on Windows 11) into your game folder. An uninstaller is also written so you can restore the original English files later."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -59,6 +60,31 @@ Function un.VerifyGameFiles
   IfFileExists "$INSTDIR\MISE.exe" +3
     MessageBox MB_ICONSTOP "MISE.exe was not found in:$\n$INSTDIR"
     Abort
+FunctionEnd
+
+; Detects Windows 11 by reading the OS build number from the registry.
+; Windows 11 starts at build 22000 (Windows 10 tops out at 19045).
+; Uses IntCmp for a real NUMERIC compare because LogicLib's ">=" is a
+; lexicographical string compare (e.g. "9999" would wrongly be > "22000").
+; Pushes "1" (Windows 11) or "0" (older); $2 is scratch and left clobbered.
+Function GetIsWindows11
+  Push $0
+  Push $1
+
+  StrCpy $1 0 ; $1 = result, default "not Windows 11"
+  ReadRegStr $0 HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion" "CurrentBuildNumber"
+  ${If} $0 != ""
+    IntCmp $0 22000 0 isWin11 isWin11 ; signed compare: if $0 >= 22000 -> isWin11
+    Goto done
+    isWin11:
+      StrCpy $1 1
+    done:
+  ${EndIf}
+
+  StrCpy $2 $1 ; stash result in scratch $2
+  Pop $1       ; restore original $1
+  Pop $0       ; restore original $0
+  Push $2      ; push result for the caller
 FunctionEnd
 
 ; Sets (creating as needed) %APPDATA%\LucasArts\The Secret of Monkey Island
@@ -102,9 +128,18 @@ Section "Hebrew translation" SecTranslation
   SetOutPath "$INSTDIR\audio"
   File /oname=speech.info "${SRC_HEB}\audio\speech.info"
 
-  DetailPrint "Installing Hebrew loader dll (avrt.dll)..."
-  SetOutPath "$INSTDIR"
-  File "${DLL_PATH}\avrt.dll"
+    SetOutPath "$INSTDIR"
+
+  DetailPrint "Detecting Windows version..."
+  Call GetIsWindows11
+  Pop $0
+  ${If} $0 == 1
+    DetailPrint "Windows 11 detected - installing Hebrew loader dll (version.dll)..."
+    File "${DLL_PATH_WIN11}\version.dll"
+  ${Else}
+    DetailPrint "Windows 11 not detected - installing Hebrew loader dll (avrt.dll)..."
+    File "${DLL_PATH}\avrt.dll"
+  ${EndIf}
 
   DetailPrint "Setting game language to Hebrew..."
   Call SetLanguageHebrew
@@ -122,8 +157,9 @@ Section "Uninstall"
   RMDir /r "$INSTDIR\fonts"
   RMDir /r "$INSTDIR\art"
   
-  DetailPrint "Removing Hebrew loader dll (avrt.dll)..."
+    DetailPrint "Removing Hebrew loader dlls..."
   Delete "$INSTDIR\avrt.dll"
+  Delete "$INSTDIR\version.dll"
   
   DetailPrint "Restoring original uiText.info..."
   SetOverwrite try

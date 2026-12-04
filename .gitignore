@@ -252,4 +252,9 @@ HebrewMI1Hook/**
 !HebrewMI1Hook/*.vcxproj*
 !HebrewMI1Hook/*.def
 !HebrewMI1Hook/*.slnx
-
+HebrewMI1HookWin11/**
+!HebrewMI1HookWin11/*.c
+!HebrewMI1HookWin11/*.h
+!HebrewMI1HookWin11/*.vcxproj*
+!HebrewMI1HookWin11/*.def
+!HebrewMI1HookWin11/*.slnx

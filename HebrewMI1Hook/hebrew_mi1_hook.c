@@ -343,9 +343,12 @@ __declspec(naked) void DynamicTranslateCave(void) {
 #define PIECES_EN_LEN   15   /* "pieces of eight" */
 #define PIECE_EN_LEN    14   /* "piece of eight" */
 #define GUYBRUSH_LEN     8   /* "Guybrush" */
+#define OTIS_LEN     4   /* "Otis" */
+
 static const char PIECES_EN[]   = "pieces of eight";
 static const char PIECE_EN[]    = "piece of eight";
 static const char GUYBRUSH_EN[] = "Guybrush";
+static const char OTIS_EN[] = "Otis";
 
 /* Real (non-padded) Hebrew payload byte-lengths. */
 #define HEB_PLURAL_SZ    10
@@ -361,6 +364,9 @@ static const BYTE enc_singular_heb[HEB_SINGULAR_SZ] = {
 };
 static const BYTE enc_guybrush_heb[GUYBRUSH_LEN] = {
     0x20, 0xEB, 0xE5, 0xBA, 0xE0, 0xD2, 0xDF, 0xE5
+};
+static const BYTE enc_otis_heb[OTIS_LEN] = {
+    0xDF, 0xCC, 0xF1, 0xC0
 };
 
 /* Pre-encoded (reversed-for-LTR) Hebrew byte strings, byte-for-byte identical
@@ -413,6 +419,49 @@ static void LocalizeShiftPad(BYTE* start, int engLen,
 
 static const char* DynamicTranslateC(const char* str) {
     size_t slen = strnlen(str, 1024);
+    
+    /* Move the encoded timestamp label from the beginning to the end. */
+    static const BYTE timestamp_label[] = {
+        0x3A, 0xBF, 0xC9, 0xE0, 0xD1, 0x20, 0xEC, 0xD1, 0xC8
+    };
+    const size_t timestamp_label_len = sizeof(timestamp_label);
+    if (slen >= timestamp_label_len + 1 &&
+        memcmp(str, timestamp_label, timestamp_label_len) == 0 &&
+        str[timestamp_label_len] == ' ') {
+        char* mutable_str = (char*)str;
+        size_t remainder_len = slen - timestamp_label_len - 1;
+
+        memmove(mutable_str,
+            mutable_str + timestamp_label_len + 1,
+            remainder_len + 1);
+        mutable_str[remainder_len] = ' ';
+        memcpy(mutable_str + remainder_len + 1,
+            timestamp_label,
+            timestamp_label_len);
+        return str;
+    }
+
+    /* Move the encoded percentage label from the beginning to the end. */
+    static const BYTE percentage_label[] = {
+        0x3A, 0xC6, 0xD1, 0xEA, 0xE0, 0xC6, 0x20, 0xC8, 0xCD, 0xC9, 0xC0
+    };
+    const size_t percentage_label_len = sizeof(percentage_label);
+    if (slen >= percentage_label_len + 1 &&
+        memcmp(str, percentage_label, percentage_label_len) == 0 &&
+        str[percentage_label_len] == ' ') {
+        char* mutable_str = (char*)str;
+        size_t remainder_len = slen - percentage_label_len - 1;
+
+        memmove(mutable_str,
+            mutable_str + percentage_label_len + 1,
+            remainder_len + 1);
+        mutable_str[remainder_len] = ' ';
+        memcpy(mutable_str + remainder_len + 1,
+            percentage_label,
+            percentage_label_len);
+        return str;
+    }
+
     if (slen >= PIECES_EN_LEN) {
         for (size_t i = 0; i + PIECES_EN_LEN <= slen; i++) {
             if (str[i] == 'p' && memcmp(str + i, PIECES_EN, PIECES_EN_LEN) == 0) {
@@ -643,9 +692,25 @@ static const char* DynamicTranslateC(const char* str) {
         }
     }
 
+    if (slen >= OTIS_LEN) {
+        for (size_t i = 0; i + OTIS_LEN <= slen; i++) {
+            if (str[i] == 'O' && memcmp(str + i, OTIS_EN, OTIS_LEN) == 0) {
+                int leftOk = (i == 0) || str[i - 1] == ' ';
+                char after = (i + OTIS_LEN < slen) ? str[i + OTIS_LEN] : 0;
+                int rightOk = (after == 0 || after == ' ');
+                if (leftOk && rightOk) {
+                    BYTE* p = (BYTE*)(str + i);
+                    memcpy(p, enc_otis_heb, OTIS_LEN);
+                    printf("[+] MI1 dyntext: replaced 'Otis'\n");
+                    return str;
+                }
+            }
+        }
+    }
+
     /* If the string contains game-encoded (high-bit) glyphs and a standalone
-   1..3-digit number appears early, move that number to just before the final
-   word. Example:
+   1..3-digit number appears early, move that number two words to the right.
+   Example:
      "ê 480 æñÇ áÍëåéÑ ìá " -> "ê æñÇ áÍëåéÑ 480 ìá " */
     int has_high = 0;
     for (size_t _i = 0; _i < slen; ++_i) {
@@ -659,7 +724,7 @@ static const char* DynamicTranslateC(const char* str) {
                 size_t j = i;
                 while (j < slen && isdigit((unsigned char)str[j])) ++j;
                 size_t len = j - i;
-                if (len >= 1 && len <= 3) {
+                if (len >= 1 && len <= 5) {
                     char before = (i == 0) ? 0 : str[i - 1];
                     char after = (j < slen) ? str[j] : 0;
                     if ((i == 0 || before == ' ') && (after == ' ')) {
@@ -673,92 +738,92 @@ static const char* DynamicTranslateC(const char* str) {
         }
 
         if (num_len > 0) {
-            /* find start of last token (trim trailing spaces first) */
-            size_t end = slen;
-            while (end > 0 && str[end - 1] == ' ') --end;
-            if (end > 0) {
-                size_t last_token_start = end;
-                while (last_token_start > 0 && str[last_token_start - 1] != ' ')
-                    --last_token_start;
+            /* Find the insertion point two words after the number. */
+            size_t insert_pos = num_start + num_len;
+            size_t words_moved = 0;
+            while (insert_pos < slen && str[insert_pos] == ' ')
+                ++insert_pos;
+            while (words_moved < 2 && insert_pos < slen) {
+                while (insert_pos < slen && str[insert_pos] != ' ')
+                    ++insert_pos;
+                ++words_moved;
+                while (insert_pos < slen && str[insert_pos] == ' ')
+                    ++insert_pos;
+            }
 
-                /* require at least one token between the number and last token */
-                size_t after_num = num_start + num_len;
-                size_t p = after_num;
-                if (p < slen && str[p] == ' ') ++p;
-                while (p < slen && str[p] == ' ') ++p;
+            if (words_moved == 2) {
+                char numbuf[8];
+                if (num_len >= sizeof(numbuf)) num_len = sizeof(numbuf) - 1;
+                memcpy(numbuf, str + num_start, num_len);
+                numbuf[num_len] = '\0';
 
-                if (p < last_token_start && last_token_start > 0) {
-                    char numbuf[8];
-                    if (num_len >= sizeof(numbuf)) num_len = sizeof(numbuf) - 1;
-                    memcpy(numbuf, str + num_start, num_len);
-                    numbuf[num_len] = '\0';
+                /* remove "<space><number>" from original place */
+                size_t removal_start = (num_start == 0) ? 0 : (num_start - 1);
+                size_t removal_len = num_len + ((num_start == 0) ? 0 : 1);
+                size_t slen_now = strnlen(str, 1024);
+                memmove((char*)str + removal_start,
+                    (char*)str + removal_start + removal_len,
+                    slen_now - (removal_start + removal_len) + 1);
 
-                    /* remove "<space><number>" from original place */
-                    size_t removal_start = (num_start == 0) ? 0 : (num_start - 1);
-                    size_t removal_len = num_len + ((num_start == 0) ? 0 : 1);
-                    size_t slen_now = strnlen(str, 1024);
-                    memmove((char*)str + removal_start,
-                        (char*)str + removal_start + removal_len,
-                        slen_now - (removal_start + removal_len) + 1);
+                /* adjust insertion position if earlier removal shifted buffer */
+                if (removal_start < insert_pos) insert_pos -= removal_len;
 
-                    /* adjust insertion position if earlier removal shifted buffer */
-                    size_t insert_pos = last_token_start;
-                    if (removal_start < insert_pos) insert_pos -= removal_len;
-
-                    /* insert the number before last token, ensuring exactly
-                       one space before and one after the number */
-                    size_t cur_len = strnlen(str, 1024);
-                    /* check if there's already a space immediately before
-                       the insertion point (after removal) */
-                    int has_leading_space = (insert_pos > 0 && ((char*)str)[insert_pos - 1] == ' ');
-                    int has_trailing_space = (insert_pos < cur_len && ((char*)str)[insert_pos] == ' ');
-                    char insertbuf[16];
-                    size_t ins_len;
-                    /* Build insertbuf with exactly one space before and after
-                       the number, avoiding duplicates if spaces already exist
-                       around the insertion point. */
-                    if (has_leading_space) {
-                        /* no leading space */
-                        if (has_trailing_space) {
-                            /* no trailing space */
-                            if (num_len >= sizeof(insertbuf)) num_len = sizeof(insertbuf) - 1;
-                            memcpy(insertbuf, numbuf, num_len);
-                            insertbuf[num_len] = '\0';
-                            ins_len = num_len;
-                        } else {
-                            /* add trailing space only */
-                            if (num_len + 1 >= sizeof(insertbuf)) num_len = sizeof(insertbuf) - 2;
-                            memcpy(insertbuf, numbuf, num_len);
-                            insertbuf[num_len] = ' ';
-                            insertbuf[num_len + 1] = '\0';
-                            ins_len = num_len + 1;
-                        }
-                    } else {
-                        /* need leading space */
-                        if (has_trailing_space) {
-                            /* add leading space only */
-                            if (num_len + 1 >= sizeof(insertbuf)) num_len = sizeof(insertbuf) - 2;
-                            insertbuf[0] = ' ';
-                            memcpy(insertbuf + 1, numbuf, num_len);
-                            insertbuf[num_len + 1] = '\0';
-                            ins_len = num_len + 1;
-                        } else {
-                            /* add both leading and trailing spaces */
-                            if (num_len + 2 >= sizeof(insertbuf)) num_len = sizeof(insertbuf) - 3;
-                            insertbuf[0] = ' ';
-                            memcpy(insertbuf + 1, numbuf, num_len);
-                            insertbuf[num_len + 1] = ' ';
-                            insertbuf[num_len + 2] = '\0';
-                            ins_len = num_len + 2;
-                        }
+                /* insert the number at the target position, ensuring exactly
+                   one space before and one after the number */
+                size_t cur_len = strnlen(str, 1024);
+                /* check if there's already a space immediately before
+                   the insertion point (after removal) */
+                int has_leading_space = (insert_pos > 0 && ((char*)str)[insert_pos - 1] == ' ');
+                int has_trailing_space = (insert_pos < cur_len && ((char*)str)[insert_pos] == ' ');
+                char insertbuf[16];
+                size_t ins_len;
+                /* Build insertbuf with exactly one space before and after
+                   the number, avoiding duplicates if spaces already exist
+                   around the insertion point. */
+                if (has_leading_space) {
+                    /* no leading space */
+                    if (has_trailing_space) {
+                        /* no trailing space */
+                        if (num_len >= sizeof(insertbuf)) num_len = sizeof(insertbuf) - 1;
+                        memcpy(insertbuf, numbuf, num_len);
+                        insertbuf[num_len] = '\0';
+                        ins_len = num_len;
                     }
-
-                    size_t tail_bytes = cur_len - insert_pos + 1; /* include NUL */
-                    memmove((char*)str + insert_pos + ins_len,
-                        (char*)str + insert_pos,
-                        tail_bytes);
-                    memcpy((char*)str + insert_pos, insertbuf, ins_len);
+                    else {
+                        /* add trailing space only */
+                        if (num_len + 1 >= sizeof(insertbuf)) num_len = sizeof(insertbuf) - 2;
+                        memcpy(insertbuf, numbuf, num_len);
+                        insertbuf[num_len] = ' ';
+                        insertbuf[num_len + 1] = '\0';
+                        ins_len = num_len + 1;
+                    }
                 }
+                else {
+                    /* need leading space */
+                    if (has_trailing_space) {
+                        /* add leading space only */
+                        if (num_len + 1 >= sizeof(insertbuf)) num_len = sizeof(insertbuf) - 2;
+                        insertbuf[0] = ' ';
+                        memcpy(insertbuf + 1, numbuf, num_len);
+                        insertbuf[num_len + 1] = '\0';
+                        ins_len = num_len + 1;
+                    }
+                    else {
+                        /* add both leading and trailing spaces */
+                        if (num_len + 2 >= sizeof(insertbuf)) num_len = sizeof(insertbuf) - 3;
+                        insertbuf[0] = ' ';
+                        memcpy(insertbuf + 1, numbuf, num_len);
+                        insertbuf[num_len + 1] = ' ';
+                        insertbuf[num_len + 2] = '\0';
+                        ins_len = num_len + 2;
+                    }
+                }
+
+                size_t tail_bytes = cur_len - insert_pos + 1; /* include NUL */
+                memmove((char*)str + insert_pos + ins_len,
+                    (char*)str + insert_pos,
+                    tail_bytes);
+                memcpy((char*)str + insert_pos, insertbuf, ins_len);
             }
         }
     }
