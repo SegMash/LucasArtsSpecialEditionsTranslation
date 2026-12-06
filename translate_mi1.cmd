@@ -38,3 +38,8 @@ cd "C:\WS\LucasArtsSpecialEditionsTranslation"
 REM python.exe .\scripts\reverse-engineering\apply_mi1_verbline_rtl.py
 REM python.exe .\scripts\reverse-engineering\apply_mi1_merge_to_object.py
 REM python.exe .\scripts\reverse-engineering\apply_mi1_dynamic_text_translate.py
+REM Create Dir hints
+if not exist "C:\GOG Games\Monkey Island 1 SE_Heb\hints" (
+    mkdir "C:\GOG Games\Monkey Island 1 SE_Heb\hints"
+)
+python scripts/hints/inject_hints.py monkey1.hints .\translations\m1\heb\hebrew.hints.txt "c:\GOG Games\Monkey Island 1 SE_Heb\hints\monkey1.hints.csv" --pad-to-original

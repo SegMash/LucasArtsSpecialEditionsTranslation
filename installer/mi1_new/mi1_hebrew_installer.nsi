@@ -1,11 +1,14 @@
 ; Monkey Island 1 Special Edition - Hebrew translation installer
-; Installs the Hebrew version resource folders (art, fonts), the two modified
-; data files (localization\uiText.info, audio\speech.info) and the Hebrew loader
-; dll (avrt.dll on Windows < 11, version.dll on Windows 11) into a vanilla GOG
-; A matching uninstaller restores the original english uiText.info / speech.info.
+; Installs the Hebrew version resource folders (art, fonts), the modified data
+; files (localization\uiText.info, audio\speech.info, hints\monkey1.hints.csv)
+; and the Hebrew loader dll (avrt.dll on Windows < 11, version.dll on Windows 11)
+; into a vanilla GOG installation.
+; A matching uninstaller removes the added folders/files and restores the
+; original uiText.info (from the MI1 vanilla install) and speech.info (from the
+; MI2 vanilla install).
 ;
 ; Hebrew game (source of the translated content):  C:\GOG Games\Monkey Island 1 SE_Heb
-; Original game (source of the restore files):    C:\GOG Games\Monkey Island 1 SE
+; Original game (uninstall reference):            C:\GOG Games\Monkey Island 2 SE
 
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
@@ -14,6 +17,9 @@
 !define DLL_PATH "c:\WS\LucasArtsSpecialEditionsTranslation\HebrewMI1Hook\bin\Win32\Release"
 !define DLL_PATH_WIN11 "c:\WS\LucasArtsSpecialEditionsTranslation\HebrewMI1HookWin11\bin\Win32\Release"
 !define SRC_EN  "C:\GOG Games\Monkey Island 1 SE"
+; Uninstall restores speech.info from the MI2 vanilla install (the reference
+; original), and removes the localization folder entirely.
+!define SRC_EN_MI2 "C:\GOG Games\Monkey Island 2 SE"
 
 Name "Monkey Island 1 SE - Hebrew Translation"
 OutFile "..\output\MI1_Hebrew_Translation_Setup.exe"
@@ -128,7 +134,11 @@ Section "Hebrew translation" SecTranslation
   SetOutPath "$INSTDIR\audio"
   File /oname=speech.info "${SRC_HEB}\audio\speech.info"
 
-    SetOutPath "$INSTDIR"
+  DetailPrint "Installing Hebrew hints data..."
+  SetOutPath "$INSTDIR\hints"
+  File /oname=monkey1.hints.csv "${SRC_HEB}\hints\monkey1.hints.csv"
+
+  SetOutPath "$INSTDIR"
 
   DetailPrint "Detecting Windows version..."
   Call GetIsWindows11
@@ -156,19 +166,23 @@ Section "Uninstall"
   DetailPrint "Removing Hebrew art and fonts folders..."
   RMDir /r "$INSTDIR\fonts"
   RMDir /r "$INSTDIR\art"
-  
-    DetailPrint "Removing Hebrew loader dlls..."
+
+  DetailPrint "Removing Hebrew loader dlls..."
   Delete "$INSTDIR\avrt.dll"
   Delete "$INSTDIR\version.dll"
-  
+
+    DetailPrint "Removing Hebrew hints data..."
+  Delete "$INSTDIR\hints\monkey1.hints.csv"
+  RMDir "$INSTDIR\hints" ; only removes it if empty
+
   DetailPrint "Restoring original uiText.info..."
-  SetOverwrite try
   SetOutPath "$INSTDIR\localization"
   File /oname=uiText.info "${SRC_EN}\localization\uiText.info"
 
-  DetailPrint "Restoring original speech.info..."
+  DetailPrint "Restoring original speech.info (from MI2 vanilla)..."
+  SetOverwrite try
   SetOutPath "$INSTDIR\audio"
-  File /oname=speech.info "${SRC_EN}\audio\speech.info"
+  File /oname=speech.info "${SRC_EN_MI2}\audio\speech.info"
 
   DetailPrint "Resetting game language to English..."
   Call un.SetLanguageEnglish

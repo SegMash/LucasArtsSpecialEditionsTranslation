@@ -1,0 +1,519 @@
+# de_index	english_source     (replace the English with Hebrew, then pass this file to inject_hints.py; column 1 stays the German index)
+2	You need to use the root beer on LeChuck before he punches you again!
+9	You need more ghost dissolving root beer!
+10	Pick up the root beer at Stan's.
+19	You need to stop the wedding!
+20	Go to the church and stop the wedding!
+27	You should follow the storekeeper to the Sword Master's house.
+36	You should go to the SCUMM Bar.
+37	The SCUMM Bar is through the door, below the sign that says SCUMM Bar.
+38	Click Open on the Door and then click on the opening to walk through.
+49	You should ask some of these pirates about how to become a pirate.
+50	Talk to the important looking pirates in the right-hand room about becoming a pirate.
+61	You should try to get into the kitchen to see if you can find something to feed the piranha poodles.
+62	You should wait for the Cook to leave to sneak into the kitchen.
+63	You should wait for the Cook to leave off the left side of the room and then sneak in.
+74	You should feed this meat to the poodles.
+75	You should feed this meat to the poodles at the Govener's Mansion.
+88	You should try to scare off that seagull.
+89	If You walk near that seagull he might leave and You could get that fish
+90	If You walk to the end of that dock the plank will flip the bird away
+91	Walk to the loose plank at the end of the dock and flip the bird away so you can quickly grab the fish.  You may need to try a few times.
+106	You should try to get that fish.
+107	Open the door and pick up the fish. 
+108	Open the door between the kitchen and the dock.
+119	You should pick up that neat looking pot. 
+120	I bet that cool looking pot would make a good helmet.
+129	Maybe you could feed some of this food to the Governor's pirahhna poodles.
+130	You should pick up that hunk of meat for the poodles.
+139	You should get back in there and get the idol.
+140	Walk to that big hole in the wall.
+149	You should see if the idol is in one of these rooms.
+150	Try the room on the main floor with the double doors to find the idol.
+159	Do you have something that will help you slide on that cable?
+160	You should use the rubber-chicken-a-pulley-in-the-middle with the cable to slide across.
+167	You probably have enough insults to beat the swordmaster, but you need to win more fights.
+172	You probably have enough insults to beat the swordmaster. 
+177	You probably have enough insults to beat the swordmaster, but you need to win more fights.
+186	You probably have enough insults to beat the swordmaster. 
+187	You need someone to show you where the Sword Master lives.
+188	Ask the storekeeper in the village where the Sword Master lives.
+199	You should fight some pirates to learn new insults.
+200	Once you know enough insults and retorts you should fight the swordmaster.
+209	Do you have something to drug the dogs?
+210	You should feed the drugged meat to the dogs
+217	Now that the dogs are asleep, you can open the door and sneak in.
+222	Use the grog on the lock before the mug melts!
+227	You should talk to the prisoner.
+232	You should give the prisoner a breath mint. 
+237	You should keep an eye out for something to scare off Otis's rats.
+244	You should ask Otis to join your crew.
+245	You need to tell Otis about the Governor and ask him to help.
+256	You should figure out a way to break Otis out of jail
+257	Maybe you can find something to destroy the lock.
+258	You need to get some Grog from the SCUMM Bar kitchen to burn the lock.
+269	There might be something here that could be useful.
+270	You should take that swell chicken-with-a-pulley-in-the-middle. 
+281	You should see if someone here can sell you a treasure map.
+282	That shifty citizen with the parrot looks like he could have a map.
+283	You need to buy a treasure map from the shity citizen with the parrot.
+296	See if you can buy something to freshen the prisoner's breath.
+297	Maybe you should buy some breath mints
+298	You can buy some breath mints from the storekeeper.
+309	You should buy that sword from the storekeeper.
+310	Go pick up the sword and talk to the storekeeper.
+319	You should see if the storekeeper can help you find the Sword Master
+320	Ask the storekeeper about the Swordmaster, and then follow him when he goes to talk to her.
+329	You should buy that shovel from the storekeeper. 
+330	Go pick up the shovel and talk to the storekeeper.
+341	You should ask the storekeeper about getting a line of credit
+342	You should watch him carefully as he opens the safe and learn the combination.
+343	You should learn the combination to the safe and then ask him to talk to the swordmaster so he leaves and you can open the safe.
+354	You should check inside the circus tent on the left side of the clearing.
+355	Someone in the circus tent can give you a job.
+364	You should check inside the circus tent on the left side of the clearing.
+365	Someone in the circus tent can give you a job.
+374	That pot would make a good helmet.
+375	You should give the pot to the Fettucini Brothers.
+386	You should find a helmet.
+387	There might be something you can use as a helmet in town.
+388	You should check the SCUMM Bar kitchen for a helmet.
+399	Now hunt around in the forest for the yellow flowers.
+400	Go to the path at the top of the screen.
+407	You should pick those yellow flowers!
+414	Use the map to look for the treasure.
+415	Follow the directions listed on the map to find the treasure.
+424	You should go find a treasure map. 
+425	Go to town and find a map.  
+436	You need a shovel to dig up the treasure.  
+437	You can probably buy a shovel in town. 
+438	Go to the store and buy a shovel.
+449	You need to dig up the treasure.
+450	Use the shovel with that big X on the ground.
+459	You need a sword before you can challenge the Sword Master.
+460	You need to go back to the store and buy a sword.
+467	You should show the note to the Sword Master to see if she'll join your crew.
+472	You should show the note to the Sword Master to see if she'll join your crew.
+481	You should try to convince Captain Smirk to train you to sword fight. 
+482	You have to covince him you have what it takes.
+483	Tell him over and over that you have what it takes.
+496	You need to get out of the water quick. 
+497	Can you pick up something to let you escape? 
+498	You should try picking up the fabulous idol.
+509	You need to find something to give to the troll. 
+510	You should ask the troll what kind of things he wants.
+519	You have something that the troll would accept.
+520	You should give the troll the red herring.
+529	You should see if Meathook wants to be in your crew.
+530	Touch his fearsome beast and he will join your crew.
+541	Can you unlock that cabinet?
+542	You have a key that you could use to unlock the cabinet.
+543	Use the small key in the cabinet.
+556	You should open that metal chest.
+557	Open the metal chest in the cabinet and look at it.
+558	Open the metal chest, then Look at the metal chest.
+567	You should take that feather and ink. 
+576	You should check out some of these chests.
+577	The chest in the bottom right corner has an ingredient.
+578	Open the chest in the bottom right corner and then Look at it to get the ingredient.
+591	You should check those kegs.
+592	The kegs are full of gunpowder.
+593	You're going to need some of that gunpowder.
+604	Cannons need gunpowder to fire.
+605	Take more of that gunpowder.
+614	You need a fuse for the cannon.
+615	Pick up that rope to use as a fuse.
+624	The next thing on the list is a Human Skull (pressed).
+625	You should take that pirate flag.
+636	You should check in some of those cupboards.
+637	Click open on the cupboard.
+638	Take some of that cereal in the cupboard.
+649	You should grab that pot. 
+650	You'll need that pot to use as a helmet.
+657	You should burn some of the paper you have in the fire under the pot.
+664	You need a helmet if you're going to shoot yourself out of a cannon. 
+665	Pick up that small pot on the counter.  
+676	You need to put the gunpowder in the cannon.
+677	You need to put the gunpower in the cannon nozzle, the front part of the cannon.
+678	Use the gunpowder with the cannon nozzle.
+689	You can use that rope as a fuse in the cannon.
+690	Use the rope with the back of the cannon
+699	You are ready to fire the cannon. 
+700	Stand by the cannon and Use the Pot.  
+711	That rope looks strong.
+712	You will probably need that rope.
+713	Pick up the rope.
+726	That cannon looks interesting.  
+727	You should pull that cannon to see if it still works.
+728	Pull the cannon.
+739	That gunpowder on the ground looks like it could come in handy.
+740	Pick up that gunpowder.
+749	I bet that cannonball will come in handy.
+750	Pick up the cannonball.
+761	You need to figure out a way to destroy that dam to divert the river. 
+762	You should put that gunpowder on the dam.
+763	Put the gunpowder on the dam and figure out a way to ignite it.
+776	You need to figure out a way to light the gunpowder.
+777	Maybe there is something back in Herman's fort on the volcano that can help.
+778	Go to the fort on the volcano and pick up all the items.
+789	You should pick up that interesting looking rock.
+790	You should pick up that rock on top of the note. 
+799	Do you have anything that you can use to create a spark?
+800	The noteworthy rock you have can be used with the cannonball to make a spark.
+811	You might be able to use that lens to light the gunpowder.
+812	You should be able to focus the sunlight with the lens to light the gunpowder.
+813	Use the sun with the lens to light the gunpowder.
+826	That spyglass might be able to help you light the gunpowder.
+827	You'll have to get the spyglass lens out first.
+828	Open the spyglass to get the lens. 
+839	Now that the pond is full, you can reach that rope.
+840	You should pick up that rope.
+847	The primitive art is set perfectly, go up the footholds and push the rock.
+854	You should experiment with different facings to see where the rock lands.
+855	Pull or push the primitive art so that it is pointing mostly at Guybrush.
+864	You should experiment with different facings to see where the rock lands.
+865	Pull or push the primitive art so that it is pointing mostly at Guybrush.
+874	You don't have the primitive art aimed correctly yet. 
+875	Go down and pull/push the primitive art to aim it.
+884	You don't have the primitive art aimed correctly yet. 
+885	Go down and pull/push the primitive art to aim it.
+896	You need to get another big rock.
+897	Get another big rock from the heap o' rocks.
+898	Pickup the heap o' rocks.
+907	You have the primitive art set correctly, you should push that rock.
+914	You should figure out a way to get down to those oars.
+915	Maybe look around for a rope.
+926	I wonder if there is a way to get down to those oars.
+927	You should tie the rope to that strong branch.
+928	Use the rope with the strong branch.
+941	You need to tie the next rope to something to reach the oars.
+942	You should tie the rope to that sturdy stump.
+943	Use the rope with the sturdy stump.
+952	Can you attach the ropes to something sturdy to lower yourself down to the oars?
+959	You should be able to climb down and reach the oars now. 
+960	Pick up the oars.
+969	I bet that banana will be useful later.
+970	You should pick up that banana.
+977	You should use these oars with the rowboat.
+982	You should get back to the ghost ship!
+989	You should get some of that fruit.
+990	Pick up those bananas in the bowl of fruit. 
+1001	Do you have something that would tell the cannibals how to get a new head?
+1002	You have some leaflets that might help.
+1003	Give the cannibals the leaflet about "Getting Ahead in Navigating"
+1014	You should try moving things around in here to see if you can find an exit.
+1015	You should pick up that skull.
+1024	Picking up the skull revealed a loose board.
+1025	Pick up the loose board and escape through the hole.
+1034	Picking up that loose board revealed a hole.
+1035	Walk to the hole to escape the hut.
+1046	If you give that monkey something, he might follow you.
+1047	Give the monkey some bananas.  Monkeys like bananas.
+1048	You need to give the monkey a total of 5 bananas.
+1057	Pull the nose to show the monkey how to open the gate.
+1066	Now that you have the Monkey Head key, you can open the monkey head!
+1067	Use the Monkey Head key with the giant monkey's ear.
+1068	Use the monkey head key (cotton swab) with the Giant Monkey Ear.
+1079	I bet the cannibals would like one of these idols.
+1080	You should pick up the wimpy little idol.
+1089	The head of the navigator can help you find your way through the maze.
+1090	Use the head of the navigator.
+1099	The head of the navigator can help you find your way through the maze.
+1100	Stop walking and see which direction the head is facing, then walk that way.
+1109	You are going to need something to help you find your way around.
+1110	Go to the village and ask the cannibals if they can help you.
+1121	You might be able to use the necklace to hide yourself from the ghosts.
+1122	You should ask the head of the navigator for the necklace.
+1123	You might need to beg the head of the navigator for the necklace.
+1134	You can put on the necklace now.
+1135	Use the necklace and then walk onto the ghost ship..
+1142	You have the root, now take it back to the village!
+1147	You have the root, now take it back to the village!
+1156	Those tools look useful.
+1157	You should take the ghost tools.
+1158	Pick up the ghost tools.
+1167	You have the root, now take it back to the village!
+1178	You need to get that ghost key away from the captain.
+1179	The key is probably made of metal.
+1180	You can use the compass as a magnet to attract the key.
+1181	Use the compass with the ghost key.
+1192	You have the root, now take it back to the village!
+1199	You should be able to get that jug now.
+1200	Pick up the jug of grog.
+1213	You should see if you can get that jug away from the sleeping ghost. 
+1214	I bet you could use that feather to tickle his feet.
+1215	Use the feather with the sleeping ghost's feet.
+1216	Make sure you're using the feather with his feet and not his body.
+1229	You should see if you can get that jug away from the sleeping ghost. 
+1230	I bet if you had something to tickle him with, he would drop the jug without waking up.
+1237	You have the root, now take it back to the village!
+1246	You should see if you can pick up that chicken.
+1247	Maybe you should try to get a feather from that chicken.
+1248	Pick up the ghost chicken to get a feather.
+1259	You can unlock that hatch.
+1260	Use the ghost key on the hatch to unlock it.
+1267	You have the root, now take it back to the village!
+1272	That ghost rat looks hungry, you have something that it might like.
+1284	You should *yuck* take some of that grease.
+1285	Pick up the grease.
+1292	You have the root, now take it back to the village!
+1299	You need to move the grog from one mug to another before it melts.  
+1300	Take the grog to the jail, but don't let the mug melt before you move the grog to a new mug.
+1311	Do you have something Otis can use to scare off rats?
+1312	You should see if the Gopher Repellent works for Otis. 
+1313	Give the Gopher repellent to Otis.
+1324	You should explore the ship.
+1325	Check out the ship's galley for some useful items.
+1334	You should check inside that cereal box.
+1335	Open the cereal box.
+1344	You should open that prize to see what it is.
+1345	Open the prize.
+1354	You should find a place to use that key.
+1355	You should use that key in the cabinet in the Captain's quarters.
+1366	The first thing on the recipe is cinnamon sticks.  
+1367	You should put the cinnamon sticks into the cooking pot.
+1368	Use the cinnamon sticks with the cooking pot.
+1381	The second thing in the recipe is Leaves of Mint.
+1382	You should put the breath mints in the cooking pot.
+1383	Use the breath mints with the cooking pot.
+1394	The next thing on the list is a Human Skull (pressed).
+1395	You should go check the Crow's Nest.
+1406	Do you have something like Human Skull (pressed)?
+1407	You should put the pirate flag in the cooking pot.
+1408	Use the pirate flag with the cooking pot. 
+1421	The next thing on the list is a squirt of Squid Ink.
+1422	Go search the ship for something like squid ink.
+1423	Go the captain's quarters and pick up the ink from the desk.
+1436	Do you have something like squid ink? 
+1437	You have ink, which is similar to squid ink.
+1438	Use the ink with the cooking pot.
+1451	The next thing on the list is Monkey Blood.
+1452	Go search the ship for something like monkey blood.
+1453	Go to the hull of the ship and find the chest with wine in it. 
+1466	Do you have something like monkey blood? 
+1467	You have wine, which is red and thick like blood.
+1468	Use the wine with the cooking pot.
+1481	The next thing on the list is a live chicken.
+1482	Do you have something like a chicken?
+1483	Use the rubber-chicken-with-a-pulley-in-the-middle with the cooking pot.
+1496	The next thing on the list is Brimstone.
+1497	Brimstone is sulfur, and sulfur is used to make gunpowder.
+1498	Go to the hull of the ship and get more gunpowder.
+1511	Do you have something like brimstone?
+1512	Brimstone is sulfur, and sulfur is used to make gunpowder.
+1513	Use the gun powder with the cooking pot.
+1524	Do you have something that contains a bunch of chemicals and food additives?
+1525	Use the cereal with the cooking pot.
+1534	The door to the hut is open now.
+1535	The hut is open now, you should go in there and get the banana picker.
+1544	I wonder if there is a way to get more bananas out of that tree?
+1545	You should go check around the island and see if there is something you can do to get more bananas.
+1554	I bet that banana will be useful later.
+1555	You should pick up that banana.
+1564	I bet that banana will be useful later.
+1565	You should pick up that banana.
+1572	You should take these bananas to that monkey in the jungle.  
+1579	Now that the door is open, you can take out the banana picker.
+1580	You should pick up that banana picker and find Herman Toothrot.
+1591	You should go find look around for a way to get more bananas. 
+1592	Maybe getting a view of the island from that hilltop will help.
+1593	Go to the fork and climb to the top of that hill.
+1606	You need to find a way to get down to retrieve the rowboat's oars.
+1607	Maybe you can find a rope to lower yourself down.
+1608	Head to the fort on the volcano to see if you can find a rope.
+1619	You should take this rope to the crack and use it to reach the oars.
+1620	Take the rope to the crack.
+1629	You need to find another rope. 
+1630	Maybe you can find a rope at the pond.
+1639	You need to find a way to blow the dam to fill the river and reach that rope.
+1640	You need to find a way to blow the dam.  Look for supplies at Herman's fort.
+1649	That gunpowder that fell out of the cannon at the fort would be perfect.
+1650	Pick up that gunpowder in Herman's fort.
+1659	You need to find something to make a spark. 
+1660	You should grab that cannonball from the fort.
+1671	This dam looks like it could be destroyed if you had the right tools.
+1672	You should try to find some more gunpowder to destroy this dam.
+1673	Look in the fort on the volcano for gunpowder and a way to blow it up.
+1686	You need to figure out a way to destroy that dam to divert the river. 
+1687	You should put that gunpowder on the dam.
+1688	Put the gunpowder on the dam and figure out a way to ignite it.
+1701	You need to figure out a way to light the gunpowder.
+1702	Maybe there is something back in Herman's fort on the volcano that can help.
+1703	Go to the fort on the volcano and pick up all the items.
+1712	You need to go to the river fork and blow the dam.
+1719	Now that the pond is full, you can reach that rope.
+1720	You should head to the pond and pick up that rope.
+1729	You should take this rope to the crack and use it to reach the oars.
+1730	Take the rope to the crack.
+1737	The primitive art is set perfectly, go up the footholds and push the rock.
+1742	You hit that banana tree on the beach.  You go down there and collect the bananas!
+1749	You should be able to climb down and reach the oars now. 
+1750	Pick up the oars.
+1759	You should take these oars back to the rowboat on the beach.
+1760	Take the oars back to the rowboat on the beach.
+1769	You might have something to offer to the cannibals now.
+1770	You should give the cannibals the wimpy little idol.
+1777	You should find Herman Toothrot and return his banana picker. 
+1784	Row the boat to the north end of the island and look for a beach to land.
+1785	Use the rowboat to travel to the beach on the north side of the island and look for the village.
+1794	You should use the boat to explore the other side of the island.
+1795	Use the rowboat to travel to a beach on the north end of the island.
+1802	You should go inside the giant monkey!
+1807	You need to go to the cannibals and see if they can help you navigate through hell.
+1816	If you give that monkey something, he might follow you.
+1817	Give the monkey some bananas.  Monkeys like bananas.
+1818	You need to give the monkey a total of 5 bananas.
+1829	The monkey is following you now, you should see if he can help you.
+1830	Take the monkey to the clearing on the east side of the island.
+1841	Now that you have the Monkey Head key, you can open the monkey head!
+1842	Use the Monkey Head key with the giant monkey's ear.
+1843	Use the monkey head key (cotton swab) with the Giant Monkey Ear.
+1852	You should look around for something to give the cannibals.
+1859	The head of the navigator can help you find your way through the maze.
+1860	Head back inside the giant monkey head and use the head of the navigator.
+1871	You might be able to use the necklace to hide yourself from the ghosts.
+1872	You should ask the head of the navigator for the necklace.
+1873	You might need to beg the head of the navigator for the necklace.
+1884	You can put on the necklace now.
+1885	Use the necklace and then walk onto the ghost ship..
+1894	The monkey is following you now, you should see if he can help you.
+1895	Go to the clearing on the east side of the island.
+1904	You need a way to unlock that hatch.
+1905	You should look around the ship for a key to open that hatch.
+1914	You need to find a way to open that crate.
+1915	Look around for some tools or something to open that crate.
+1926	Do you have something to make that door stop squeaking?
+1927	How about trying the grease on the door?
+1928	Use the grease on the door to stop it from squeaking.
+1939	You need something to make that door stop squeaking.  
+1940	Look around the ship for something that will make the door stop squeaking.
+1947	Now that you're wearing the necklace, you can get onto the ghost ship.
+1952	You can have the captain's key, try to find something it unlocks!
+1959	Is there something you can do with that feather?
+1960	You should take that feather back to the crew's quarters.
+1967	You can use the tools to open the crate.
+1974	Check in the crate for the root.
+1975	Look at the crate to get the root.
+1984	That ghost rat looks hungry and thirsty.  Maybe you can find something to feed it.
+1985	If you had something to feed the rat, maybe it would leave you alone.
+1994	You should go check to make sure everyone is all right.
+1995	You should head up to the deck to make sure everyone is all right.
+2006	You might be able to use that cannon to shoot yourself to the beach.
+2007	Cannons need gunpowder to fire.
+2008	You need to get some more gunpowder from the hull of the ship.
+2021	You need a fuse for the cannon.
+2022	You can get a rope you can use as a fuse. 
+2023	Look in the hull of the ship for a rope.
+2036	You need a way to light the fuse.
+2037	Maybe you can find something in the galley to light the fuse.
+2038	Go into the galley (the ship's kitchen) and light papers on fire.
+2051	You need a helmet if you're going to shoot yourself out of a cannon. 
+2052	Check the ship for something you can use as a helmet.
+2053	Go into the galley (the ship's kitchen) and get the pot to use as a helmet.
+2064	You have everything you need to fire the cannon.  
+2065	Go to the deck and use the cannon.
+2072	You should get back to the SCUMM Bar and talk to the pirate leaders!
+2077	You have your crew and a ship, go meet Stan at the dock.
+2086	You need to find people for your crew.
+2087	You should see if Carla the Sword Master will join your crew.  
+2088	Go to the Sword Master's and ask her to join the crew.
+2101	You need something to help you slide on that cable to the small island..
+2102	Maybe a Rubber-Chicken-With-A-Pulley-In-The-Middle would do the trick.
+2103	You can get a Rubber-Chicken-With-A-Pulley-In-The-Middle from the Voodoo Lady in town.
+2114	You need to find more people for your crew.
+2115	There is a big strong pirate living on the tiny island in the northeast corner of the island, you should try to recruit him.
+2126	You need to find one more person for your crew.
+2127	Maybe Otis, the prisoner, would make a good addition to your crew. 
+2128	You can try to recruit Otis, but you need to get him out of jail first.
+2141	You need to break Otis out of jail.
+2142	Maybe you can find something to melt through Otis's lock.
+2143	Get mugs and grog from the SCUMM Bar and use the grog to melt the lock.
+2156	You need to try to buy the inexpensive ship. 
+2157	Trying to talk Stan's price down by telling him you don't want the extras.
+2158	After declining all of the extras, Stan will lower the price more each time you tell him you're leaving (3 times). 
+2167	You can get a line of credit from the storekeeper in town.
+2176	You have your crew, now you need a ship.
+2177	Go to Stan's Used Ships and buy a ship.
+2178	You should see how much Stan wants for a ship.
+2189	You should find some pirates to ask about becoming a pirate.
+2190	You should go to the SCUMM bar and ask pirates about being a pirate.
+2197	You should take that pot back to the circus and show it to the Fettucini brothers.
+2206	You should find a helmet.
+2207	There might be something you can use as a helmet in town.
+2208	You should check the SCUMM Bar kitchen for a helmet.
+2221	Maybe you can get a job from someone. 
+2222	Go check out that clearing on the island for possible work.
+2223	Go check out that clearing on the island for possible work.
+2234	Maybe you can get a job from someone. 
+2235	Go check out that clearing on the island for possible work.
+2244	You should see if there is something the Piranha Poodles would like to eat.
+2245	Check in the SCUMM Bar kitchen for something to feed the piranha poodles.
+2254	You should see if there is something the Piranha Poodles would like to eat.
+2255	Check in the SCUMM Bar kitchen for something to feed the piranha poodles.
+2266	You need to drug this meat with something.
+2267	The rare, yellow, Caniche Endormi flower in the forest can make the poodles sleep.
+2268	Go to the Fork, and hunt in the forest for the yellow flowers.
+2281	You should poison that meat with something in your inventory.
+2282	You should use those yellow flowers with the meat.
+2283	Use the yellow flowers with the meat to make poisoned meat.
+2294	You have everything you need to drug the Governor's pirahna poodles.
+2295	Head to the Governor's mansion. 
+2302	You should hunt around the ship for ingredients listed in the recipe.
+2309	You should open the door and go into the mansion.
+2310	Go into the mansion and find the idol.
+2317	You've got the file, you should get back to the Governor's Mansion.
+2326	That cake seems very heavy.
+2327	Maybe you should check inside it.
+2328	You should try to open the cake.
+2341	Do you have something Otis can use to scare off rats?
+2342	You should see if the Gopher Repellent works for Otis. 
+2343	Go to the jail and give the Gopher repellent to Otis.
+2356	You should find something to freshen the prisoner's breath.
+2357	Maybe you can buy some breath mints from someone.
+2358	You can buy some breath mints at the store in the village.
+2369	You should take those breath mints to the prisoner and see if he can help you.
+2370	Take those breath mints back to the prisoner in the jail in the village.
+2381	You need to find a file.
+2382	Maybe someone has a file in the village.
+2383	Go to the prison and ask the prisoner if he has a file.
+2394	You should get a sword.
+2395	You might be able to get a sword in the village.
+2402	You probably have enough insults to beat the swordmaster, but you need to win more fights.
+2407	You probably have enough insults to beat the swordmaster. 
+2412	You probably have enough insults to beat the swordmaster, but you need to win more fights.
+2421	You probably have enough insults to beat the swordmaster. 
+2422	You need someone to show you where the Sword Master lives.
+2423	Ask the storekeeper in the village where the Sword Master lives.
+2434	You should fight some pirates to learn new insults.
+2435	Once you know enough insults and retorts you should fight the swordmaster.
+2446	You need to find something to give to the troll. 
+2447	He wants something that will attract attention, but have no real importance like a "red herring".
+2448	You should get that red herring from the SCUMM Bar kitchen.
+2461	You have something that the troll would accept.
+2462	You should give the troll the red herring.
+2463	Go to the bridge and give the troll the red herring.
+2474	You need to find someone to train you to sword fight.
+2475	You should get Captain Smirk to train you in the house on the east side of the island.  
+2484	You need to find someone to train you to sword fight.
+2485	You should get Captain Smirk to train you in the house on the east side of the island.  
+2496	You should try to find a treasure map.
+2497	Maybe you can buy a map in town
+2498	You can buy a map from the Shifty Citizen in the village.
+2509	You should use the map to find the treasure
+2510	Start looking for the treasure at the fork
+2519	You should get a shovel
+2520	You might be able to get a shovel at the store.
+2531	You need more money to complete the trials.
+2532	You need to find a job to get money.
+2533	Go to the clearing from the map to get a job.
+2546	You need more money to complete the trials.
+2547	You need to find a job to get money.
+2548	Go to the clearing from the map to get a job.
+2559	You should get a sword or a shovel.
+2560	You might be able to get supplies at the store in the village.
+2569	Follow the directions on the map to find the treasure.  
+2570	Start at the fork and go the direction listed on the map.  
+2577	Take the credit note to Stan.
+2582	You need to go to the storekeeper and get a credit note.
+1274	[NO-EN] Die Geisterratte sieht hungrig aus. Vielleicht hast du etwas für sie dabei.
+1275	[NO-EN] Gieße etwas Grog in die Rattenschale.
