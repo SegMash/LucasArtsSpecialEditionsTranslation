@@ -336,10 +336,12 @@ __declspec(naked) void DynamicTranslateCave(void) {
 #define PIECE_EN_LEN    14   /* "piece of eight" */
 #define GUYBRUSH_LEN     8   /* "Guybrush" */
 #define OTIS_LEN     4   /* "Otis" */
+#define LENS_LEN  4   /* "lens" */
 static const char PIECES_EN[]   = "pieces of eight";
 static const char PIECE_EN[]    = "piece of eight";
 static const char GUYBRUSH_EN[] = "Guybrush";
 static const char OTIS_EN[] = "Otis";
+static const char LENS_EN[] = "lens";
 
 /* Real (non-padded) Hebrew payload byte-lengths. */
 #define HEB_PLURAL_SZ    10
@@ -358,6 +360,9 @@ static const BYTE enc_guybrush_heb[GUYBRUSH_LEN] = {
 };
 static const BYTE enc_otis_heb[OTIS_LEN] = {
 	0xDF, 0xCC, 0xF1, 0xC0
+};
+static const BYTE enc_lens_heb[LENS_LEN] = {
+	0xC6, 0xE0, 0xC5, 0xEB
 };
 
 
@@ -699,6 +704,22 @@ static const char* DynamicTranslateC(const char* str) {
             }
         }
     }
+
+	if (slen >= LENS_LEN) {
+		for (size_t i = 0; i + LENS_LEN <= slen; i++) {
+			if (str[i] == 'l' && memcmp(str + i, LENS_EN, LENS_LEN) == 0) {
+				int leftOk = (i == 0) || str[i - 1] == ' ';
+				char after = (i + LENS_LEN < slen) ? str[i + LENS_LEN] : 0;
+				int rightOk = (after == 0 || after == ' ');
+				if (leftOk && rightOk) {
+					BYTE* p = (BYTE*)(str + i);
+					memcpy(p, enc_lens_heb, LENS_LEN);
+					printf("[+] MI1 dyntext: replaced 'lens'\n");
+					return str;
+				}
+			}
+		}
+	}
 
     /* If the string contains game-encoded (high-bit) glyphs and a standalone
    1..3-digit number appears early, move that number two words to the right.
