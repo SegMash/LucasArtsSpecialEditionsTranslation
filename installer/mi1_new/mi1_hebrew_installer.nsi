@@ -77,20 +77,16 @@ Function GetIsWindows11
   Push $0
   Push $1
 
-  StrCpy $1 0 ; $1 = result, default "not Windows 11"
+  StrCpy $1 0
   ReadRegStr $0 HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion" "CurrentBuildNumber"
   ${If} $0 != ""
-    IntCmp $0 22000 0 isWin11 isWin11 ; signed compare: if $0 >= 22000 -> isWin11
-    Goto done
-    isWin11:
-      StrCpy $1 1
-    done:
+  ${AndIf} $0 >= 22000
+    StrCpy $1 1
   ${EndIf}
 
-  StrCpy $2 $1 ; stash result in scratch $2
-  Pop $1       ; restore original $1
-  Pop $0       ; restore original $0
-  Push $2      ; push result for the caller
+  StrCpy $0 $1   ; $0 = result
+  Pop $1         ; restore original $1
+  Exch $0        ; restore original $0, result stays on the stack
 FunctionEnd
 
 ; Sets (creating as needed) %APPDATA%\LucasArts\The Secret of Monkey Island
