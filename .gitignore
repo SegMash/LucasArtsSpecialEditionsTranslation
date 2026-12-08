@@ -265,4 +265,5 @@ HebrewMI1HookWin11/**
 !HebrewMI1HookWin11/*.def
 !HebrewMI1HookWin11/*.slnx
 monkey1.hints
+monkey2.hints
 hints/*

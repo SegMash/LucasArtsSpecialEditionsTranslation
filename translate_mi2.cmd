@@ -33,4 +33,5 @@ for %%A in ("%FONT_SRC%\*.font") do (
         copy /y "fonts_mi2\!F!.*" "%GAME_DIR%\quickbms\extracted\fonts\"
     )
 )
+python scripts/hints/inject_hints_mi2.py monkey2.hints .\translations\mi2\hebrew.hints.txt .\hints\monkey2.hints.csv --pad-to-original
 
