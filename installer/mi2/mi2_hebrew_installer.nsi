@@ -1,12 +1,15 @@
 ; Monkey Island 2 Special Edition - Hebrew translation installer
-; Copies Hebrew resource folders (fonts, localization, rooms, ui) and two binaries
-; into a vanilla GOG Monkey Island 2 Special Edition installation.
+; Copies Hebrew resource folders (fonts, localization, rooms, ui) and the loader
+; dll (avrt.dll from HebrewReorderHook on Windows < 11, version.dll from
+; HebrewReorderHookWin11 on Windows 11) into a vanilla GOG Monkey Island 2
+; Special Edition installation.
 
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 
 !define SRC_HEB "C:\GOG Games\Monkey Island 2 SE_Heb"
 !define DLL_PATH "c:\WS\LucasArtsSpecialEditionsTranslation\HebrewReorderHook\bin\Win32\Release"
+!define DLL_PATH_WIN11 "c:\WS\LucasArtsSpecialEditionsTranslation\HebrewReorderHookWin11\bin\Win32\Release"
 !define SRC_EN  "C:\GOG Games\Monkey Island 2 SE"
 Name "Monkey Island 2 SE - Hebrew Translation"
 OutFile "..\output\MI2_Hebrew_Translation_Setup.exe"
@@ -55,6 +58,27 @@ Function un.VerifyGameFiles
     Abort
 FunctionEnd
 
+; Detects Windows 11 by reading the OS build number from the registry.
+; Windows 11 starts at build 22000 (Windows 10 tops out at 19045).
+; Uses IntCmp for a real NUMERIC compare because LogicLib's ">=" is a
+; lexicographical string compare (e.g. "9999" would wrongly be > "22000").
+; Pushes "1" (Windows 11) or "0" (older); $2 is scratch and left clobbered.
+Function GetIsWindows11
+  Push $0
+  Push $1
+
+  StrCpy $1 0
+  ReadRegStr $0 HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion" "CurrentBuildNumber"
+  ${If} $0 != ""
+  ${AndIf} $0 >= 22000
+    StrCpy $1 1
+  ${EndIf}
+
+  StrCpy $0 $1   ; $0 = result
+  Pop $1         ; restore original $1
+  Exch $0        ; restore original $0, result stays on the stack
+FunctionEnd
+
 Function SetSubtitles
   ReadEnvStr $0 "APPDATA"
   StrCpy $1 "$0\${SETTINGS_REL}"
@@ -81,9 +105,19 @@ Section "Hebrew translation" SecTranslation
   SetOutPath "$INSTDIR\ui"
   File /r "${SRC_HEB}\ui\*.*"
 
-  DetailPrint "Installing Hebrew loader binaries..."
+    DetailPrint "Installing Hebrew loader binaries..."
   SetOutPath "$INSTDIR"
-  File "${DLL_PATH}\version.dll"
+
+    DetailPrint "Detecting Windows version..."
+  Call GetIsWindows11
+  Pop $0
+  ${If} $0 == 1
+    DetailPrint "Windows 11 detected - installing Hebrew loader dll (version.dll)..."
+    File "${DLL_PATH_WIN11}\version.dll"
+  ${Else}
+    DetailPrint "Windows 11 not detected - installing Hebrew loader dll (avrt.dll)..."
+    File "${DLL_PATH}\avrt.dll"
+  ${EndIf}
 
   DetailPrint "Setting game subtitles..."
   Call SetSubtitles
@@ -103,7 +137,8 @@ Section "Uninstall"
   RMDir /r "$INSTDIR\rooms"
   RMDir /r "$INSTDIR\ui"
 
-  DetailPrint "Removing Hebrew loader binaries..."
+    DetailPrint "Removing Hebrew loader dlls..."
+  Delete "$INSTDIR\avrt.dll"
   Delete "$INSTDIR\version.dll"
 
   Delete "$INSTDIR\${UNINSTALLER_NAME}"

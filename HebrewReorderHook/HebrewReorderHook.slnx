@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="HebrewReorderHook.vcxproj" />
+  <Project Path="HebrewReorderHook.vcxproj" Id="573ebe04-8e6d-476a-8548-30f5cefc65d6" />
 </Solution>

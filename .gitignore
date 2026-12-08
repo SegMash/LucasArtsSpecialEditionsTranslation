@@ -240,6 +240,12 @@ HebrewReorderHook/**
 !HebrewReorderHook/*.slnx
 !HebrewReorderHook/*.vcxproj*
 !HebrewReorderHook/*.def
+HebrewReorderHookWin11/**
+!HebrewReorderHookWin11/*.c
+!HebrewReorderHookWin11/*.h
+!HebrewReorderHookWin11/*.slnx
+!HebrewReorderHookWin11/*.vcxproj*
+!HebrewReorderHookWin11/*.def
 MI2HebrewLoader/**
 !MI2HebrewLoader/*.c
 !MI2HebrewLoader/*.h
