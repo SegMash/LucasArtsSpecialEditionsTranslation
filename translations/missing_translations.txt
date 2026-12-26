@@ -1,9 +1,9 @@
 Records that fell back to English (inject_translation.py)
 He dir  : .\translations\mi2
-Loc dir : C:\GOG Games\Monkey Island 2 SE_heb\localization
-Total missing (unique): 186
+Loc dir : C:\GOG Games\Monkey Island 2 SE_Heb\localization
+Total missing (unique): 185
   speech : 41
-  uitext : 182
+  uitext : 181
 ======================================================================
 
 [SPEECH]
@@ -151,7 +151,6 @@ killer cooties
 Light
 liquor cabinette
 liverwurst
-Mêlée Monkey
 marinated fingertips
 nector o' spider
 oozing lizard tails

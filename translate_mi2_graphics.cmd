@@ -23,6 +23,7 @@ python.exe .\scripts\image\create_dxt_files_mi2.py --input "%PNG_SRC_DIR%\images
 
 set "DXT_TARGET_DIR=C:\GOG Games\Monkey Island 2 SE_Heb\rooms\images
 python.exe .\scripts\image\create_dxt_files_mi2.py --input "%PNG_SRC_DIR%\images_mi2__en__rooms__images__2_scabb-isl__layer1.png" --name layer1 --chunks 2 --gzip --target "%DXT_TARGET_DIR%\2_scabb-isl"
+python.exe .\scripts\image\create_dxt_files_mi2.py --input "%PNG_SRC_DIR%\images_mi2__en__rooms__images__20_swamp__layer0.png"  --name layer0 --chunks 5 --gzip --yx-coords --target "%DXT_TARGET_DIR%\20_swamp"
 for %%A in ("%PNG_SRC_DIR%\*_part*.png") do (
     set "F=%%~nA"
     set "target_dir="

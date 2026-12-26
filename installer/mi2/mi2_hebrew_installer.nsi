@@ -7,7 +7,7 @@
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 
-!define SRC_HEB "C:\GOG Games\Monkey Island 2 SE_Heb"
+!define SRC_HEB  "C:\GOG Games\Monkey Island 2 SE_Heb"
 !define DLL_PATH "c:\WS\LucasArtsSpecialEditionsTranslation\HebrewReorderHook\bin\Win32\Release"
 !define DLL_PATH_WIN11 "c:\WS\LucasArtsSpecialEditionsTranslation\HebrewReorderHookWin11\bin\Win32\Release"
 !define SRC_EN  "C:\GOG Games\Monkey Island 2 SE"
@@ -99,6 +99,10 @@ Section "Hebrew translation" SecTranslation
   SetOutPath "$INSTDIR\localization"
   File /r "${SRC_HEB}\localization\*.*"
 
+  DetailPrint "Installing Hebrew hints data..."
+  SetOutPath "$INSTDIR\hints"
+  File /oname=monkey2.hints.csv "${SRC_HEB}\hints\monkey2.hints.csv"
+
   SetOutPath "$INSTDIR\rooms"
   File /r "${SRC_HEB}\rooms\*.*"
 
@@ -136,8 +140,11 @@ Section "Uninstall"
   RMDir /r "$INSTDIR\localization"
   RMDir /r "$INSTDIR\rooms"
   RMDir /r "$INSTDIR\ui"
+  DetailPrint "Removing Hebrew hints data..."
+  Delete "$INSTDIR\hints\monkey2.hints.csv"
+  RMDir "$INSTDIR\hints" ; only removes it if empty
 
-    DetailPrint "Removing Hebrew loader dlls..."
+  DetailPrint "Removing Hebrew loader dlls..."
   Delete "$INSTDIR\avrt.dll"
   Delete "$INSTDIR\version.dll"
 
